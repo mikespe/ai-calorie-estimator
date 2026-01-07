@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pillow
+torch
+transformers
+accelerate
+python-multipart
+bitsandbytes
+peft
+qwen-vl-utils

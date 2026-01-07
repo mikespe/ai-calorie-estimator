@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "Bash(where:*)",
+      "Bash(cmd.exe /c \"nvidia-smi\")",
+      "Bash(npm run dev:*)",
+      "Bash(powershell.exe -Command \"Invoke-WebRequest -Uri ''https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe'' -OutFile ''$env:TEMP\\\\python-installer.exe''; Start-Process -FilePath ''$env:TEMP\\\\python-installer.exe'' -ArgumentList ''/quiet InstallAllUsers=1 PrependPath=1 Include_pip=1'' -Wait\")",
+      "Bash(cat:*)",
+      "Bash(\"C:/Users/mikes/Documents/code/cal-estimator/.venv/Scripts/pip.exe\" install qwen-vl-utils)",
+      "Bash(\"C:/Users/mikes/Documents/code/cal-estimator/.venv/Scripts/python.exe\" api.py)",
+      "Bash(powershell.exe -Command \"Get-ChildItem ''C:\\\\Users\\\\mikes\\\\.cache\\\\huggingface\\\\hub\\\\models--Qwen--Qwen2-VL-2B-Instruct'' -Recurse | Measure-Object -Property Length -Sum | Select-Object @{Name=''SizeMB'';Expression={[math]::Round\\($_Sum/1MB,2\\)}}\")",
+      "Bash(curl:*)"
+    ]
+  }
+}

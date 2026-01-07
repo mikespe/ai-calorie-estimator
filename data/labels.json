@@ -1,0 +1,17 @@
+[
+  {
+    "image_path": "meals/example_001.jpg",
+    "calories": 450,
+    "description": "Grilled chicken breast with steamed broccoli and brown rice"
+  },
+  {
+    "image_path": "meals/example_002.jpg",
+    "calories": 680,
+    "description": "Spaghetti with meat sauce and parmesan"
+  },
+  {
+    "image_path": "meals/example_003.jpg",
+    "calories": 320,
+    "description": "Caesar salad with grilled chicken"
+  }
+]
