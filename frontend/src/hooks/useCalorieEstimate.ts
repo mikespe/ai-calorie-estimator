@@ -31,7 +31,7 @@ export function useCalorieEstimate(): UseCalorieEstimateReturn {
 
     try {
       const response = await axios.post<CalorieResult>(
-        `${API_URL}/estimate_calories`,
+        `${API_URL}/estimate`,
         formData,
         {
           headers: {

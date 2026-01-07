@@ -1,74 +1,56 @@
+"""FastAPI application for calorie estimation."""
+import io
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from contextlib import asynccontextmanager
-import io
-import re
 from PIL import Image
-import torch
-from transformers import Qwen2VLForConditionalGeneration, AutoProcessor
-from qwen_vl_utils import process_vision_info
 
-# Global model and processor
-model = None
-processor = None
-
-# Model configuration - Qwen2-VL-2B fits easily in 8GB VRAM
-MODEL_ID = "Qwen/Qwen2-VL-2B-Instruct"
-
-# Few-shot prompt for calorie estimation
-FEW_SHOT_PROMPT = """You are an expert nutritionist and calorie estimation specialist. Analyze the food in this image and estimate the total calories.
-
-Reference examples for calibration:
-- Grilled chicken breast (6oz) with steamed broccoli (1 cup) and brown rice (1/2 cup): 450 calories
-- Large slice of pepperoni pizza: 300 calories
-- Caesar salad with grilled chicken and dressing: 470 calories
-- Cheeseburger with fries (medium): 950 calories
-- Bowl of oatmeal with banana and honey: 350 calories
-- Plate of spaghetti with meat sauce (2 cups): 670 calories
-
-Look at the portion sizes carefully. Estimate the total calories for the entire meal shown in the image.
-
-Respond with ONLY a single integer number representing the estimated total calories. No other text."""
+from config import API_CONFIG, MODEL_CONFIG
+from services import model_service
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Load model on startup, cleanup on shutdown."""
-    global model, processor
-    print(f"Loading model: {MODEL_ID}")
-
-    model = Qwen2VLForConditionalGeneration.from_pretrained(
-        MODEL_ID,
-        torch_dtype=torch.float16,
-        device_map="auto",
-    )
-    processor = AutoProcessor.from_pretrained(MODEL_ID)
-
+    """Manage model lifecycle."""
+    print(f"Loading model: {MODEL_CONFIG.model_id}")
+    model_service.load()
     print("Model loaded successfully!")
     yield
-
-    # Cleanup
-    del model
-    del processor
-    torch.cuda.empty_cache()
+    print("Shutting down...")
+    model_service.unload()
 
 
 app = FastAPI(
     title="Calorie Estimator API",
-    description="Upload a meal image to get a calorie estimate using Llama 3.2 Vision",
+    description="Upload a meal image to get a calorie estimate",
     version="1.0.0",
     lifespan=lifespan,
 )
 
-# CORS middleware for frontend communication
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5173", "http://127.0.0.1:3000"],
+    allow_origins=list(API_CONFIG.allowed_origins),
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+
+
+@app.get("/")
+async def root():
+    """Root endpoint with API information."""
+    return {
+        "name": "Calorie Estimator API",
+        "version": "1.0.0",
+        "endpoints": {
+            "/": "API information (this endpoint)",
+            "/health": "Health check",
+            "/estimate": "POST - Estimate calories from meal image",
+            "/docs": "Interactive API documentation",
+        },
+    }
 
 
 @app.get("/health")
@@ -76,97 +58,73 @@ async def health_check():
     """Health check endpoint."""
     return {
         "status": "healthy",
-        "model_loaded": model is not None,
-        "model_id": MODEL_ID,
+        "model_loaded": model_service.is_loaded,
+        "model_id": MODEL_CONFIG.model_id,
     }
 
 
-@app.post("/estimate_calories")
+@app.post("/estimate")
 async def estimate_calories(file: UploadFile = File(...)):
     """
-    Upload a meal image and get a calorie estimate.
+    Estimate calories from a meal image.
+
+    Args:
+        file: Image file (JPEG, PNG, WebP, GIF)
 
     Returns:
-        JSON with estimated_calories (int) and raw_response (str)
+        JSON with estimated_calories and raw_response
     """
-    if model is None or processor is None:
-        raise HTTPException(status_code=503, detail="Model not loaded yet")
+    _validate_model_ready()
+    _validate_file_type(file)
+    image = await _read_image(file)
 
-    # Validate file type
-    if not file.content_type or not file.content_type.startswith("image/"):
-        raise HTTPException(status_code=400, detail="File must be an image")
-
-    try:
-        # Read and open the image
-        image_data = await file.read()
-        image = Image.open(io.BytesIO(image_data)).convert("RGB")
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Could not process image: {str(e)}")
-
-    # Prepare the prompt with few-shot examples (Qwen2-VL format)
-    messages = [
-        {"role": "user", "content": [
-            {"type": "image", "image": image},
-            {"type": "text", "text": FEW_SHOT_PROMPT}
-        ]}
-    ]
-
-    text = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-    image_inputs, video_inputs = process_vision_info(messages)
-    inputs = processor(
-        text=[text],
-        images=image_inputs,
-        videos=video_inputs,
-        padding=True,
-        return_tensors="pt"
-    ).to(model.device)
-
-    # Generate response
-    with torch.no_grad():
-        output_ids = model.generate(
-            **inputs,
-            max_new_tokens=50,
-        )
-
-    # Decode only the generated tokens (not the input)
-    generated_ids = [
-        output_ids[len(input_ids):]
-        for input_ids, output_ids in zip(inputs.input_ids, output_ids)
-    ]
-    response = processor.batch_decode(generated_ids, skip_special_tokens=True)[0]
-
-    # Extract the calorie estimate - find the last number in the response
-    estimated_calories = extract_calories(response)
+    result = model_service.estimate_calories(image)
 
     return JSONResponse(content={
-        "estimated_calories": estimated_calories,
-        "raw_response": response,
+        "estimated_calories": result.calories,
+        "raw_response": result.raw_response,
     })
 
 
-def extract_calories(response: str) -> int:
-    """Extract calorie number from model response."""
-    # Find all numbers in the response
-    numbers = re.findall(r'\b(\d{2,5})\b', response)
+def _validate_model_ready() -> None:
+    """Raise if model is not ready."""
+    if not model_service.is_loaded:
+        raise HTTPException(status_code=503, detail="Model not loaded")
 
-    if numbers:
-        # Take the last number (most likely the final answer)
-        calories = int(numbers[-1])
-        # Sanity check: meals typically 50-5000 calories
-        if 50 <= calories <= 5000:
-            return calories
 
-    # Fallback: try to find any reasonable number
-    all_numbers = re.findall(r'\d+', response)
-    for num_str in reversed(all_numbers):
-        num = int(num_str)
-        if 50 <= num <= 5000:
-            return num
+def _validate_file_type(file: UploadFile) -> None:
+    """Validate uploaded file is an allowed image type."""
+    if not file.content_type:
+        raise HTTPException(status_code=400, detail="Missing content type")
 
-    # Default if no valid number found
-    return 0
+    if file.content_type not in API_CONFIG.allowed_image_types:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Invalid file type. Allowed: {', '.join(API_CONFIG.allowed_image_types)}"
+        )
+
+
+async def _read_image(file: UploadFile) -> Image.Image:
+    """Read and validate image from upload."""
+    try:
+        data = await file.read()
+
+        # Check file size
+        size_mb = len(data) / (1024 * 1024)
+        if size_mb > API_CONFIG.max_file_size_mb:
+            raise HTTPException(
+                status_code=400,
+                detail=f"File too large. Max size: {API_CONFIG.max_file_size_mb}MB"
+            )
+
+        return Image.open(io.BytesIO(data)).convert("RGB")
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Invalid image: {str(e)}")
 
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host=API_CONFIG.host, port=API_CONFIG.port)

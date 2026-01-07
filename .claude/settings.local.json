@@ -10,7 +10,9 @@
       "Bash(\"C:/Users/mikes/Documents/code/cal-estimator/.venv/Scripts/pip.exe\" install qwen-vl-utils)",
       "Bash(\"C:/Users/mikes/Documents/code/cal-estimator/.venv/Scripts/python.exe\" api.py)",
       "Bash(powershell.exe -Command \"Get-ChildItem ''C:\\\\Users\\\\mikes\\\\.cache\\\\huggingface\\\\hub\\\\models--Qwen--Qwen2-VL-2B-Instruct'' -Recurse | Measure-Object -Property Length -Sum | Select-Object @{Name=''SizeMB'';Expression={[math]::Round\\($_Sum/1MB,2\\)}}\")",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(taskkill:*)",
+      "Bash(timeout /t 5)"
     ]
   }
 }

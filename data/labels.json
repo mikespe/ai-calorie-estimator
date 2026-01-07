@@ -1,17 +1,1076 @@
-[
-  {
-    "image_path": "meals/example_001.jpg",
-    "calories": 450,
-    "description": "Grilled chicken breast with steamed broccoli and brown rice"
-  },
-  {
-    "image_path": "meals/example_002.jpg",
-    "calories": 680,
-    "description": "Spaghetti with meat sauce and parmesan"
-  },
-  {
-    "image_path": "meals/example_003.jpg",
-    "calories": 320,
-    "description": "Caesar salad with grilled chicken"
-  }
-]
+{
+  "$schema": "Training data for calorie estimation",
+  "source": "Nutrition5k dataset (Google Research)",
+  "meals": [
+    {
+      "image": "meals/dish_1561662216.png",
+      "calories": 193,
+      "mass_grams": 300.8,
+      "fat_grams": 12.4,
+      "carbs_grams": 28.2,
+      "protein_grams": 18.6,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1561662054.png",
+      "calories": 292,
+      "mass_grams": 419.4,
+      "fat_grams": 23.8,
+      "carbs_grams": 26.4,
+      "protein_grams": 25.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1562008979.png",
+      "calories": 290,
+      "mass_grams": 382.9,
+      "fat_grams": 22.2,
+      "carbs_grams": 10.2,
+      "protein_grams": 35.3,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1560455030.png",
+      "calories": 103,
+      "mass_grams": 20.6,
+      "fat_grams": 0.1,
+      "carbs_grams": 4.6,
+      "protein_grams": 1.0,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558372433.png",
+      "calories": 143,
+      "mass_grams": 74.4,
+      "fat_grams": 0.3,
+      "carbs_grams": 0.4,
+      "protein_grams": 20.0,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1565640549.png",
+      "calories": 139,
+      "mass_grams": 45.5,
+      "fat_grams": 1.6,
+      "carbs_grams": 7.0,
+      "protein_grams": 2.6,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563207364.png",
+      "calories": 271,
+      "mass_grams": 309.3,
+      "fat_grams": 13.8,
+      "carbs_grams": 30.7,
+      "protein_grams": 15.0,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1561575474.png",
+      "calories": 183,
+      "mass_grams": 120.1,
+      "fat_grams": 5.0,
+      "carbs_grams": 17.4,
+      "protein_grams": 3.0,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563216717.png",
+      "calories": 332,
+      "mass_grams": 246.0,
+      "fat_grams": 5.6,
+      "carbs_grams": 16.3,
+      "protein_grams": 33.1,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1565972591.png",
+      "calories": 122,
+      "mass_grams": 195.2,
+      "fat_grams": 12.2,
+      "carbs_grams": 3.7,
+      "protein_grams": 17.1,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563476551.png",
+      "calories": 750,
+      "mass_grams": 1116.4,
+      "fat_grams": 51.4,
+      "carbs_grams": 74.7,
+      "protein_grams": 85.5,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1559844951.png",
+      "calories": 122,
+      "mass_grams": 274.3,
+      "fat_grams": 17.9,
+      "carbs_grams": 22.8,
+      "protein_grams": 9.8,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1562963704.png",
+      "calories": 479,
+      "mass_grams": 663.8,
+      "fat_grams": 28.4,
+      "carbs_grams": 66.1,
+      "protein_grams": 35.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1561739238.png",
+      "calories": 257,
+      "mass_grams": 274.2,
+      "fat_grams": 9.8,
+      "carbs_grams": 37.6,
+      "protein_grams": 9.5,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1562611680.png",
+      "calories": 256,
+      "mass_grams": 326.9,
+      "fat_grams": 19.4,
+      "carbs_grams": 24.8,
+      "protein_grams": 16.0,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564432238.png",
+      "calories": 315,
+      "mass_grams": 455.4,
+      "fat_grams": 23.2,
+      "carbs_grams": 34.9,
+      "protein_grams": 28.1,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563468327.png",
+      "calories": 483,
+      "mass_grams": 351.9,
+      "fat_grams": 9.8,
+      "carbs_grams": 57.5,
+      "protein_grams": 12.1,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1562862493.png",
+      "calories": 134,
+      "mass_grams": 198.3,
+      "fat_grams": 14.7,
+      "carbs_grams": 2.1,
+      "protein_grams": 13.4,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558549008.png",
+      "calories": 115,
+      "mass_grams": 20.7,
+      "fat_grams": 0.2,
+      "carbs_grams": 4.5,
+      "protein_grams": 1.0,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1560453174.png",
+      "calories": 256,
+      "mass_grams": 329.7,
+      "fat_grams": 18.1,
+      "carbs_grams": 10.5,
+      "protein_grams": 32.1,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1562691032.png",
+      "calories": 415,
+      "mass_grams": 419.7,
+      "fat_grams": 22.0,
+      "carbs_grams": 39.1,
+      "protein_grams": 17.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1560543755.png",
+      "calories": 264,
+      "mass_grams": 257.9,
+      "fat_grams": 8.9,
+      "carbs_grams": 27.4,
+      "protein_grams": 17.4,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563822597.png",
+      "calories": 176,
+      "mass_grams": 59.4,
+      "fat_grams": 2.2,
+      "carbs_grams": 7.6,
+      "protein_grams": 4.1,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1566920365.png",
+      "calories": 871,
+      "mass_grams": 490.4,
+      "fat_grams": 5.3,
+      "carbs_grams": 41.4,
+      "protein_grams": 60.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563984242.png",
+      "calories": 753,
+      "mass_grams": 402.1,
+      "fat_grams": 3.3,
+      "carbs_grams": 36.8,
+      "protein_grams": 49.4,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564686855.png",
+      "calories": 435,
+      "mass_grams": 1030.2,
+      "fat_grams": 52.1,
+      "carbs_grams": 85.9,
+      "protein_grams": 56.8,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1565119669.png",
+      "calories": 229,
+      "mass_grams": 56.0,
+      "fat_grams": 1.0,
+      "carbs_grams": 10.8,
+      "protein_grams": 3.3,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1566417516.png",
+      "calories": 425,
+      "mass_grams": 385.4,
+      "fat_grams": 36.5,
+      "carbs_grams": 23.5,
+      "protein_grams": 33.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558724031.png",
+      "calories": 303,
+      "mass_grams": 358.7,
+      "fat_grams": 25.8,
+      "carbs_grams": 25.8,
+      "protein_grams": 14.1,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558637393.png",
+      "calories": 128,
+      "mass_grams": 740.0,
+      "fat_grams": 63.4,
+      "carbs_grams": 29.1,
+      "protein_grams": 28.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563393217.png",
+      "calories": 228,
+      "mass_grams": 49.2,
+      "fat_grams": 0.5,
+      "carbs_grams": 9.8,
+      "protein_grams": 2.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1562789268.png",
+      "calories": 350,
+      "mass_grams": 569.5,
+      "fat_grams": 22.7,
+      "carbs_grams": 64.8,
+      "protein_grams": 32.6,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563998323.png",
+      "calories": 574,
+      "mass_grams": 634.5,
+      "fat_grams": 32.5,
+      "carbs_grams": 35.3,
+      "protein_grams": 53.0,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1561492204.png",
+      "calories": 334,
+      "mass_grams": 488.6,
+      "fat_grams": 15.7,
+      "carbs_grams": 49.1,
+      "protein_grams": 37.2,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1567613057.png",
+      "calories": 749,
+      "mass_grams": 406.7,
+      "fat_grams": 5.0,
+      "carbs_grams": 45.9,
+      "protein_grams": 40.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563996485.png",
+      "calories": 201,
+      "mass_grams": 178.0,
+      "fat_grams": 11.6,
+      "carbs_grams": 16.6,
+      "protein_grams": 4.2,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564761488.png",
+      "calories": 336,
+      "mass_grams": 328.0,
+      "fat_grams": 8.4,
+      "carbs_grams": 40.6,
+      "protein_grams": 21.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1559678330.png",
+      "calories": 150,
+      "mass_grams": 169.7,
+      "fat_grams": 16.2,
+      "carbs_grams": 5.3,
+      "protein_grams": 3.2,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1565033110.png",
+      "calories": 147,
+      "mass_grams": 47.6,
+      "fat_grams": 0.6,
+      "carbs_grams": 9.4,
+      "protein_grams": 3.4,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564428444.png",
+      "calories": 277,
+      "mass_grams": 157.0,
+      "fat_grams": 10.3,
+      "carbs_grams": 14.9,
+      "protein_grams": 4.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558459115.png",
+      "calories": 298,
+      "mass_grams": 271.5,
+      "fat_grams": 10.5,
+      "carbs_grams": 43.5,
+      "protein_grams": 6.6,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558723777.png",
+      "calories": 143,
+      "mass_grams": 74.4,
+      "fat_grams": 0.3,
+      "carbs_grams": 20.0,
+      "protein_grams": 0.4,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558721757.png",
+      "calories": 133,
+      "mass_grams": 768.9,
+      "fat_grams": 65.8,
+      "carbs_grams": 30.2,
+      "protein_grams": 29.8,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564777960.png",
+      "calories": 147,
+      "mass_grams": 331.0,
+      "fat_grams": 16.7,
+      "carbs_grams": 16.3,
+      "protein_grams": 26.4,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558376306.png",
+      "calories": 108,
+      "mass_grams": 372.2,
+      "fat_grams": 29.5,
+      "carbs_grams": 4.5,
+      "protein_grams": 20.8,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558114086.png",
+      "calories": 143,
+      "mass_grams": 74.4,
+      "fat_grams": 0.3,
+      "carbs_grams": 0.4,
+      "protein_grams": 20.0,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558720236.png",
+      "calories": 407,
+      "mass_grams": 887.8,
+      "fat_grams": 66.4,
+      "carbs_grams": 60.5,
+      "protein_grams": 31.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563468269.png",
+      "calories": 302,
+      "mass_grams": 129.0,
+      "fat_grams": 0.6,
+      "carbs_grams": 32.8,
+      "protein_grams": 1.8,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558380557.png",
+      "calories": 212,
+      "mass_grams": 699.3,
+      "fat_grams": 54.4,
+      "carbs_grams": 25.0,
+      "protein_grams": 32.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1562873028.png",
+      "calories": 320,
+      "mass_grams": 280.3,
+      "fat_grams": 16.1,
+      "carbs_grams": 34.2,
+      "protein_grams": 21.0,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558637769.png",
+      "calories": 154,
+      "mass_grams": 80.1,
+      "fat_grams": 0.3,
+      "carbs_grams": 21.6,
+      "protein_grams": 0.5,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558724959.png",
+      "calories": 426,
+      "mass_grams": 581.4,
+      "fat_grams": 36.5,
+      "carbs_grams": 57.0,
+      "protein_grams": 21.3,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1561580370.png",
+      "calories": 124,
+      "mass_grams": 126.8,
+      "fat_grams": 5.0,
+      "carbs_grams": 16.2,
+      "protein_grams": 5.4,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1562618000.png",
+      "calories": 448,
+      "mass_grams": 686.0,
+      "fat_grams": 36.1,
+      "carbs_grams": 30.8,
+      "protein_grams": 59.2,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1561061658.png",
+      "calories": 227,
+      "mass_grams": 226.0,
+      "fat_grams": 12.3,
+      "carbs_grams": 24.7,
+      "protein_grams": 8.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1559838402.png",
+      "calories": 233,
+      "mass_grams": 222.8,
+      "fat_grams": 3.8,
+      "carbs_grams": 43.2,
+      "protein_grams": 5.2,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564686832.png",
+      "calories": 392,
+      "mass_grams": 829.7,
+      "fat_grams": 39.7,
+      "carbs_grams": 64.5,
+      "protein_grams": 54.2,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1561753238.png",
+      "calories": 333,
+      "mass_grams": 298.0,
+      "fat_grams": 13.7,
+      "carbs_grams": 14.0,
+      "protein_grams": 28.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1566938026.png",
+      "calories": 219,
+      "mass_grams": 450.6,
+      "fat_grams": 17.5,
+      "carbs_grams": 37.5,
+      "protein_grams": 33.5,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1562617703.png",
+      "calories": 110,
+      "mass_grams": 179.6,
+      "fat_grams": 6.5,
+      "carbs_grams": 27.0,
+      "protein_grams": 4.5,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1559751801.png",
+      "calories": 343,
+      "mass_grams": 451.6,
+      "fat_grams": 22.0,
+      "carbs_grams": 32.8,
+      "protein_grams": 29.2,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564000490.png",
+      "calories": 325,
+      "mass_grams": 532.7,
+      "fat_grams": 19.2,
+      "carbs_grams": 49.6,
+      "protein_grams": 39.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564000459.png",
+      "calories": 217,
+      "mass_grams": 485.2,
+      "fat_grams": 16.9,
+      "carbs_grams": 45.0,
+      "protein_grams": 36.5,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1558723449.png",
+      "calories": 143,
+      "mass_grams": 74.4,
+      "fat_grams": 0.3,
+      "carbs_grams": 20.0,
+      "protein_grams": 0.4,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1567628157.png",
+      "calories": 355,
+      "mass_grams": 373.2,
+      "fat_grams": 36.0,
+      "carbs_grams": 25.9,
+      "protein_grams": 37.5,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1566502505.png",
+      "calories": 275,
+      "mass_grams": 454.5,
+      "fat_grams": 22.5,
+      "carbs_grams": 33.1,
+      "protein_grams": 31.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1565383026.png",
+      "calories": 287,
+      "mass_grams": 171.6,
+      "fat_grams": 14.0,
+      "carbs_grams": 12.2,
+      "protein_grams": 3.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1566849923.png",
+      "calories": 240,
+      "mass_grams": 128.0,
+      "fat_grams": 7.5,
+      "carbs_grams": 16.2,
+      "protein_grams": 2.1,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1562959732.png",
+      "calories": 232,
+      "mass_grams": 374.7,
+      "fat_grams": 14.7,
+      "carbs_grams": 31.1,
+      "protein_grams": 28.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1560368972.png",
+      "calories": 107,
+      "mass_grams": 196.8,
+      "fat_grams": 8.7,
+      "carbs_grams": 13.6,
+      "protein_grams": 14.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1566502537.png",
+      "calories": 315,
+      "mass_grams": 517.6,
+      "fat_grams": 24.3,
+      "carbs_grams": 34.3,
+      "protein_grams": 41.8,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1561576590.png",
+      "calories": 101,
+      "mass_grams": 29.2,
+      "fat_grams": 1.3,
+      "carbs_grams": 3.4,
+      "protein_grams": 0.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564778030.png",
+      "calories": 283,
+      "mass_grams": 504.4,
+      "fat_grams": 31.9,
+      "carbs_grams": 23.5,
+      "protein_grams": 30.8,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564675118.png",
+      "calories": 238,
+      "mass_grams": 177.2,
+      "fat_grams": 4.1,
+      "carbs_grams": 34.1,
+      "protein_grams": 2.0,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1566838407.png",
+      "calories": 558,
+      "mass_grams": 358.9,
+      "fat_grams": 9.8,
+      "carbs_grams": 62.4,
+      "protein_grams": 9.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1559242568.png",
+      "calories": 203,
+      "mass_grams": 116.1,
+      "fat_grams": 0.2,
+      "carbs_grams": 30.9,
+      "protein_grams": 0.8,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1561739805.png",
+      "calories": 1102,
+      "mass_grams": 696.4,
+      "fat_grams": 23.3,
+      "carbs_grams": 101.3,
+      "protein_grams": 29.1,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1566316757.png",
+      "calories": 819,
+      "mass_grams": 448.4,
+      "fat_grams": 4.4,
+      "carbs_grams": 34.2,
+      "protein_grams": 59.5,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564170010.png",
+      "calories": 831,
+      "mass_grams": 1264.5,
+      "fat_grams": 61.9,
+      "carbs_grams": 57.3,
+      "protein_grams": 116.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1567526888.png",
+      "calories": 816,
+      "mass_grams": 479.2,
+      "fat_grams": 7.6,
+      "carbs_grams": 51.2,
+      "protein_grams": 47.3,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1566402232.png",
+      "calories": 841,
+      "mass_grams": 511.4,
+      "fat_grams": 9.0,
+      "carbs_grams": 54.1,
+      "protein_grams": 48.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563476577.png",
+      "calories": 857,
+      "mass_grams": 1238.0,
+      "fat_grams": 62.6,
+      "carbs_grams": 79.6,
+      "protein_grams": 87.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564590352.png",
+      "calories": 962,
+      "mass_grams": 497.9,
+      "fat_grams": 4.7,
+      "carbs_grams": 64.6,
+      "protein_grams": 46.5,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563305047.png",
+      "calories": 806,
+      "mass_grams": 1032.3,
+      "fat_grams": 36.7,
+      "carbs_grams": 28.7,
+      "protein_grams": 143.5,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1565194906.png",
+      "calories": 839,
+      "mass_grams": 451.8,
+      "fat_grams": 5.2,
+      "carbs_grams": 56.6,
+      "protein_grams": 42.0,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563984296.png",
+      "calories": 871,
+      "mass_grams": 436.3,
+      "fat_grams": 3.5,
+      "carbs_grams": 44.6,
+      "protein_grams": 51.2,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1565972429.png",
+      "calories": 831,
+      "mass_grams": 468.5,
+      "fat_grams": 5.0,
+      "carbs_grams": 38.3,
+      "protein_grams": 59.0,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564590288.png",
+      "calories": 848,
+      "mass_grams": 464.9,
+      "fat_grams": 4.4,
+      "carbs_grams": 57.1,
+      "protein_grams": 44.8,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563305083.png",
+      "calories": 901,
+      "mass_grams": 1234.9,
+      "fat_grams": 56.8,
+      "carbs_grams": 32.1,
+      "protein_grams": 147.5,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1561739760.png",
+      "calories": 937,
+      "mass_grams": 452.2,
+      "fat_grams": 5.2,
+      "carbs_grams": 98.6,
+      "protein_grams": 12.6,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564675240.png",
+      "calories": 886,
+      "mass_grams": 502.9,
+      "fat_grams": 5.4,
+      "carbs_grams": 51.5,
+      "protein_grams": 55.5,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564675193.png",
+      "calories": 803,
+      "mass_grams": 478.8,
+      "fat_grams": 5.2,
+      "carbs_grams": 46.0,
+      "protein_grams": 54.3,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564429894.png",
+      "calories": 566,
+      "mass_grams": 498.8,
+      "fat_grams": 11.8,
+      "carbs_grams": 73.5,
+      "protein_grams": 25.3,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1565033265.png",
+      "calories": 625,
+      "mass_grams": 1324.1,
+      "fat_grams": 106.3,
+      "carbs_grams": 19.2,
+      "protein_grams": 76.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1566591080.png",
+      "calories": 549,
+      "mass_grams": 909.6,
+      "fat_grams": 43.5,
+      "carbs_grams": 19.4,
+      "protein_grams": 103.6,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564082462.png",
+      "calories": 609,
+      "mass_grams": 905.4,
+      "fat_grams": 32.1,
+      "carbs_grams": 40.5,
+      "protein_grams": 108.8,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1565972715.png",
+      "calories": 510,
+      "mass_grams": 657.5,
+      "fat_grams": 46.8,
+      "carbs_grams": 15.7,
+      "protein_grams": 43.2,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1561753075.png",
+      "calories": 668,
+      "mass_grams": 945.7,
+      "fat_grams": 47.4,
+      "carbs_grams": 46.3,
+      "protein_grams": 82.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1565898659.png",
+      "calories": 537,
+      "mass_grams": 576.7,
+      "fat_grams": 11.4,
+      "carbs_grams": 16.1,
+      "protein_grams": 97.2,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1565987201.png",
+      "calories": 522,
+      "mass_grams": 560.7,
+      "fat_grams": 27.6,
+      "carbs_grams": 16.0,
+      "protein_grams": 63.9,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1568401302.png",
+      "calories": 561,
+      "mass_grams": 716.5,
+      "fat_grams": 28.9,
+      "carbs_grams": 69.9,
+      "protein_grams": 44.7,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1565021640.png",
+      "calories": 500,
+      "mass_grams": 304.6,
+      "fat_grams": 3.3,
+      "carbs_grams": 20.7,
+      "protein_grams": 40.8,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1563998513.png",
+      "calories": 599,
+      "mass_grams": 757.5,
+      "fat_grams": 38.7,
+      "carbs_grams": 51.6,
+      "protein_grams": 54.2,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1564169958.png",
+      "calories": 563,
+      "mass_grams": 787.8,
+      "fat_grams": 37.7,
+      "carbs_grams": 46.7,
+      "protein_grams": 67.1,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1562963517.png",
+      "calories": 511,
+      "mass_grams": 552.6,
+      "fat_grams": 58.6,
+      "carbs_grams": 22.4,
+      "protein_grams": 58.3,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1562691064.png",
+      "calories": 501,
+      "mass_grams": 555.3,
+      "fat_grams": 23.9,
+      "carbs_grams": 64.8,
+      "protein_grams": 22.0,
+      "source": "nutrition5k",
+      "verified": true
+    },
+    {
+      "image": "meals/dish_1565107171.png",
+      "calories": 724,
+      "mass_grams": 501.9,
+      "fat_grams": 13.4,
+      "carbs_grams": 44.1,
+      "protein_grams": 46.6,
+      "source": "nutrition5k",
+      "verified": true
+    }
+  ]
+}
